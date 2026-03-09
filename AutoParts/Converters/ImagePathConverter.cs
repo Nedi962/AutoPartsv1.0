@@ -13,32 +13,31 @@ namespace AutoParts.Converters
             if (value == null)
                 return null;
 
-            string path = value.ToString();
-            if (string.IsNullOrEmpty(path))
+            string fileName = value.ToString();
+            if (string.IsNullOrEmpty(fileName))
                 return null;
 
             try
             {
                 string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string imagePath = Path.Combine(baseDirectory, path);
+                string imagePath = Path.Combine(baseDirectory, "Auto", fileName);
 
                 if (File.Exists(imagePath))
                 {
                     BitmapImage image = new BitmapImage();
                     image.BeginInit();
                     image.UriSource = new Uri(imagePath, UriKind.Absolute);
+                    image.CacheOption = BitmapCacheOption.OnLoad;
                     image.EndInit();
                     return image;
-                }
-                else
-                {
-                    return null;
                 }
             }
             catch
             {
-                return null;
+                // Ignore errors
             }
+
+            return null;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

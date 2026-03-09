@@ -9,6 +9,7 @@
         public string Generation { get; set; }
         public string ImagePath { get; set; }
 
+        // Только getter, без setter
         public string FullName
         {
             get { return $"{Brand} {Model} ({BodyType}, {Generation})"; }
